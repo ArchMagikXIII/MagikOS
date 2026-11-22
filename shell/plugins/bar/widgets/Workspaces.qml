@@ -10,11 +10,11 @@ BarWidget {
   property var swayService: null
 
   readonly property var wsColors: [
-    "#4d9fff",
-    "#3ddc84",
-    "#ff5fd7",
-    "#22e0cd",
-    "#ffd75e"
+    "#00BFFF",
+    "#39FF14",
+    "#FF1493",
+    "#00FFFF",
+    "#FFD700"
   ]
 
   Component.onCompleted: {
