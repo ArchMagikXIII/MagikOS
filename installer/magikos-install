@@ -941,7 +941,7 @@ packages_resolvable_in_target() {
   local name
   local -A in_repo=()
   if (( DRY_RUN )); then
-    printf '[dry-run] resolve %d package name(s) against the target repository list\n' "$#"
+    printf '[dry-run] resolve %d package name(s) against the target repository list\n' "$#" >&2
     return 0
   fi
   while read -r name; do
@@ -1058,13 +1058,19 @@ bootstrap_arch() {
   # limine-snapper-sync). Install what the target resolves; only the truly
   # missing ones fall to the yay pass.
   local base_resolvable=() base_missing=() pkg
-  for pkg in "${BASE_AUR[@]}"; do
-    if [[ $(packages_resolvable_in_target "$pkg") == "$pkg" ]]; then
-      base_resolvable+=("$pkg")
-    else
-      base_missing+=("$pkg")
-    fi
-  done
+  local -A in_target=()
+  if (( ${#BASE_AUR[@]} > 0 )); then
+    # One listing for the whole deferred set. packages_resolvable_in_target
+    # runs pacman -Slq inside the chroot, so asking it per package repeated
+    # that full repository listing once per name.
+    mapfile -t base_resolvable < <(packages_resolvable_in_target "${BASE_AUR[@]}")
+    for pkg in "${base_resolvable[@]}"; do
+      in_target[$pkg]=1
+    done
+    for pkg in "${BASE_AUR[@]}"; do
+      [[ ${in_target[$pkg]+set} ]] || base_missing+=("$pkg")
+    done
+  fi
   if ((${#base_resolvable[@]} > 0)); then
     log "Installing deferred base packages from the target repos"
     if (( DRY_RUN )); then
