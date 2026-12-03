@@ -6,6 +6,25 @@
 
 COMPOSE_FILE="$HOME/.config/windows/docker-compose.yml"
 
+# The VM is a Docker container and Magikos ships without Docker, so a missing
+# docker/docker-compose should explain itself instead of failing deep in
+# docker-compose. Starting the daemon differs per init system.
+require_docker() {
+  magikos-cmd-missing docker docker-compose || return 0
+  gum style \
+    --border normal \
+    --padding "1 2" \
+    --margin "1" \
+    "Docker isn't installed" \
+    "" \
+    "The Windows VM runs in a Docker container, and Magikos doesn't ship Docker." \
+    "Install 'docker' and 'docker-compose' from Install > Package, add yourself" \
+    "to the docker group, then start the daemon:" \
+    "  Arch/CachyOS:  sudo systemctl enable --now docker" \
+    "  Artix/OpenRC:  sudo rc-update add docker default && sudo rc-service docker start"
+  exit 1
+}
+
 check_prerequisites() {
   local DISK_SIZE_GB=${1:-64}
   local REQUIRED_SPACE=$((DISK_SIZE_GB + 10))  # Add 10GB for Windows ISO and overhead
@@ -215,7 +234,7 @@ EOF
   if ! docker-compose -f "$COMPOSE_FILE" up -d 2>&1; then
     echo "❌ Failed to start Windows VM!"
     echo "   Common issues:"
-    echo "   - Docker daemon not running: sudo systemctl start docker"
+    echo "   - Docker daemon not running: sudo systemctl start docker (Artix/OpenRC: sudo rc-service docker start)"
     echo "   - Port already in use: check if another VM is running"
     echo "   - Permission issues: make sure you're in the docker group"
     exit 1
@@ -444,18 +463,23 @@ show_usage() {
 # Main command dispatcher
 case "$1" in
   install)
+    require_docker
     install_windows
     ;;
   remove)
+    # Removing still cleans up leftover files when Docker is already gone.
     remove_windows
     ;;
   launch|start)
+    require_docker
     launch_windows "$2"
     ;;
   stop|down)
+    require_docker
     stop_windows
     ;;
   status)
+    require_docker
     status_windows
     ;;
   help|--help|-h|"")

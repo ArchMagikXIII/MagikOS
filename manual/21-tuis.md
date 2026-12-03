@@ -12,7 +12,7 @@ You hop between the different panes using `Tab`. In the Files pane, you select f
 
 [Lazydocker](https://github.com/jesseduffield/lazydocker) is made in the same spirit like Lazygit, and also gives you a terminal interface for managing your containers and images.
 
-You can start it with `Super + Shift + D`.
+It isn't installed by default, since [Docker](18-development-tools.md) isn't either. Install `lazydocker` from _Install > Package_ once you've got Docker running, then launch it with `lazydocker`.
 
 You stop a container using `s` or start/restart it using `r`. See all commands using `?`.
 
@@ -30,7 +30,7 @@ Magikos has packaged this as _About_ in the Magikos menu (`Super + Space`).
 
 ## Disk Usage
 
-When the drive fills up and you have no idea what's eating it, launch _Disk Usage_ from the app launcher (`Super + Space`). It's [dua](https://github.com/Byron/dua-cli) in interactive mode pointed at the whole file system, so you can walk down into whatever directory is the culprit, sorted biggest first, and delete from right inside it.
+When the drive fills up and you have no idea what's eating it, install `dua-cli` from _Install > Package_ and run `dua i` in a terminal. It's [dua](https://github.com/Byron/dua-cli) in interactive mode pointed at the directory you name, so you can walk down into whatever directory is the culprit, sorted biggest first, and delete from right inside it. Pass a path to start elsewhere, like `dua i /`.
 
 ## Cliamp
 

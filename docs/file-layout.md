@@ -300,7 +300,7 @@ the legacy finalization marker from `~/.local/state/magikos/` into `done/`.
 finalization. It sources:
 
 - `install/config/all.sh` — theme links, lockout limits, lockscreen PAM,
-  powerprofilesctl shebang fix, SSH command path and keepalive, docker setup,
+  powerprofilesctl shebang fix, SSH command path and keepalive,
   Snapper retention, locate index tuning, service enablement, firewall.
 - `install/hardware/all.sh` via `magikos-apply-hardware` — vendor- and
   device-specific kernel modules, udev rules, microcode, wireless regdom,

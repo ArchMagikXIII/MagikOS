@@ -5,6 +5,19 @@
 
 options=("MySQL" "PostgreSQL" "Redis" "MongoDB" "MariaDB" "MSSQL")
 
+# Magikos does not install Docker; without it every docker run below would just
+# print "command not found", so say what is missing and how to fix it. The
+# daemon command differs per init system (Arch/CachyOS vs Artix OpenRC).
+if magikos-cmd-missing docker docker-compose; then
+  echo "Docker isn't installed, so no database container can start."
+  echo ""
+  echo "Install 'docker' and 'docker-compose' from Install > Package, add yourself"
+  echo "to the docker group, then start the daemon:"
+  echo "  Arch/CachyOS:  sudo systemctl enable --now docker"
+  echo "  Artix/OpenRC:  sudo rc-update add docker default && sudo rc-service docker start"
+  exit 1
+fi
+
 if (( $# == 0 )); then
   choices=$(printf "%s\n" "${options[@]}" | gum choose --header "Select database (return to install, esc to cancel)") || main_menu
 else

@@ -18,11 +18,9 @@ To install, say, Ruby, you'd run `mise use -g ruby`, which will both install Rub
 
 ## Docker
 
-[Docker](https://www.docker.com/) hardly needs any introduction. It allows you to run isolated containers, and Magikos installs everything needed to run it well. This includes Docker itself, [Docker Compose](https://docs.docker.com/compose/), and the user group changes needed for you to run Docker as the normal user and not as root.
+Magikos does not install Docker, neither on a full Arch/CachyOS install nor on an Artix/OpenRC adoption. If you want containers, install `docker` and `docker-compose` from your distribution's repositories via _Install > Package_, add yourself to the `docker` group, and start the daemon with `sudo systemctl enable --now docker` on Arch/CachyOS, or `sudo rc-update add docker default && sudo rc-service docker start` on Artix/OpenRC.
 
-Remember to checkout the Lazydocker command to manage your containers in a cool TUI using `Super + Shift + D`.
-
-You can setup the common databases for local development in Docker using _Install > Development > Docker DB_ in the Magikos menu.
+Two Magikos features build on Docker once it's available: _Install > Development > Docker DB_ starts a local database in a container, and the [Windows VM](28-windows-vm.md) runs Windows in one too. Both commands ship on either install path and say what's missing when Docker isn't there yet.
 
 ## GitHub CLI
 
