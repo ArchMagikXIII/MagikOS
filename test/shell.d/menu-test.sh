@@ -301,6 +301,7 @@ assertDeepEqual(
     'remove.gaming',
     'remove.browser',
     'remove.webapp',
+    'remove.webapp-multi',
     'remove.tui',
     'remove.windows',
     'remove.preinstalls',

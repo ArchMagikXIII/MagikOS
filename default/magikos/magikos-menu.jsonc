@@ -263,6 +263,7 @@
   "remove.gaming": {"icon":"","label":"Gaming","title":"Remove"},
   "remove.browser": {"icon":"","label":"Browser","title":"Remove"},
   "remove.webapp": {"icon":"","label":"Web App","when":"grep -qE '^Exec=.*(magikos-launch-webapp|magikos-webapp-handler)' $HOME/.local/share/applications/*.desktop","action":"magikos-webapp-remove"},
+  "remove.webapp-multi": {"icon":"","label":"Multiple Web Apps","description":"remove several web apps at once","when":"grep -qE '^Exec=.*(magikos-launch-webapp|magikos-webapp-handler)' $HOME/.local/share/applications/*.desktop","action":"magikos-launch-floating-terminal-with-presentation magikos-webapp-remove-multi"},
   "remove.tui": {"icon":"","label":"TUI","when":"grep -qE '^Exec=.*(\\$TERMINAL|xdg-terminal-exec).*-e' $HOME/.local/share/applications/*.desktop","action":"magikos-tui-remove"},
   "remove.windows": {"icon":"󰍲","label":"Windows","when":"[[ -f $HOME/.local/share/applications/windows-vm.desktop ]]","action":"magikos-launch-floating-terminal-with-presentation 'magikos-windows-vm remove'"},
   "remove.preinstalls": {"icon":"󰏓","label":"Preinstalls","when":"[[ ! -f $HOME/.local/state/magikos/preinstalls-removed ]]","action":"magikos-launch-floating-terminal-with-presentation magikos-remove-preinstalls"},
