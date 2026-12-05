@@ -21,7 +21,11 @@ if grep -F 'nmcli general reload conf,dns-full' "$dns" >/dev/null; then
 fi
 pass "magikos-dns configures DNS through NetworkManager"
 
-grep -F 'systemd-networkd.service' "$hardware_network" >/dev/null
+# network.sh retires networkd through the init helper's unit loop, so the bare
+# unit name is what appears there; a raw `systemctl disable
+# systemd-networkd.service` would not work on the Artix/OpenRC path anyway.
+grep -Eq '^[[:space:]]+systemd-networkd[[:space:]]' "$hardware_network" >/dev/null
+grep -F 'magikos_service_disable "$unit"' "$hardware_network" >/dev/null
 grep -F 'systemd-networkd.socket' "$hardware_network" >/dev/null
 grep -F '20-wlan.network' "$hardware_network" >/dev/null
 grep -F 'magikos-networkd-retired' "$hardware_network" >/dev/null
