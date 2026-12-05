@@ -102,7 +102,7 @@ The top-level `magikos` listing is driven entirely by the hand-curated
 help. An entry there advertises the group even when every command in it is
 hidden — which is exactly why `apply` and `provision` have none: they route,
 but a listing entry would put install-time plumbing back in front of users
-(see the Command Naming section of `AGENTS.md`). Adding a browsable command
+(see the Command Naming section of `AGENT.md`). Adding a browsable command
 group means adding its `GROUP_DESCRIPTIONS` entry; adding hidden plumbing
 means deliberately not doing so.
 

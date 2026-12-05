@@ -45,7 +45,7 @@ submenu. The fields:
 
 Do not add `aliases` to new entries. They are reserved for established
 alternate names users already type (`power-menu`, `settings`), kept for
-compatibility — see `AGENTS.md`. Search does not need them: labels, the last
+compatibility — see `AGENT.md`. Search does not need them: labels, the last
 id segment, and descriptions are all searchable.
 
 ## Load and merge

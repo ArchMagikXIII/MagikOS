@@ -199,7 +199,7 @@ No raw git surface. No lazygit integration.
 2. Whether `.config/magikos/hooks/**` belongs in the manifest at all (small
    scripts, but the likeliest place for a pasted token).
 3. Harden `magikos-refresh-config` against `..` path escape (documented today
-   in AGENTS.md) as part of this work or separately.
+   in AGENT.md) as part of this work or separately.
 4. Timer cadence (hourly vs daily) and whether the dirty-check should debounce
    against an active editing session.
 5. Whether `input.conf` is `local`-tier (keyboard layouts travel, trackpad
